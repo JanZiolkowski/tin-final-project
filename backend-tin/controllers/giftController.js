@@ -1,5 +1,6 @@
 const giftRepository = require('../repositories/giftRepo');
 
+
 /**
  * @page - Default value is set for page to be displayed to page 1
  * @limit - Default value is set to 10 results per page
@@ -29,5 +30,29 @@ const paginatedGifts = (req,res) => {
     },limit,offset)
 
 }
+const paginatedGiftsDetailed = (req,res) => {
+    let page = parseInt(req.query.page) || 1;
+    if(page<0){page=1}
+    let limit = parseInt(req.query.limit) || 10;
+    if (limit > 20){
+        limit = 20
+    }else if(limit<0){
+        limit=10
+    }
 
-module.exports = {paginatedGifts : paginatedGifts}
+    const offset = (page - 1) * limit;
+
+    giftRepository.getPaginatedResultDetailed((err,data) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+        res.json({
+            data: data,
+            currentPage: page,
+            limit: limit
+        });
+    },limit,offset)
+
+}
+
+module.exports = {paginatedGifts ,paginatedGiftsDetailed}
