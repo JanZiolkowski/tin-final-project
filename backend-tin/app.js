@@ -9,8 +9,7 @@ var logger = require('morgan');
 const db = require('./database/database');
 
 
-var indexRouter = require('./api/database');
-var usersRouter = require('./api/');
+var apiRouter = require('./routes/apiRouter');
 
 var app = express();
 
@@ -20,7 +19,8 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/', indexRouter);
-app.use('/users', usersRouter);
+app.use('/api/admin', adminRouter);
+app.use('/api', apiRouter);
+
 
 module.exports = app;
