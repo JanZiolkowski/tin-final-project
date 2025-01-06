@@ -37,6 +37,18 @@ const fetchPaginatedData = async (resource, page = 1, limit = 10) => {
  }
 };
 
+const fetchData = async (resource,params) => {
+ try {
+  const response = await axios.get(`${API_BASE_URL}/${resource}`, {
+   params: params
+  });
+  return response.data; // Data returned from the backend
+ } catch (error) {
+  console.error('Error fetching data:', error.message);
+  throw error;
+ }
+}
+
 const showUsers = async (req, res) => {
  let page = parseInt(req.query.page) || 1;
  if (page < 0) {
@@ -179,11 +191,31 @@ const showGiftsDetailed = async (req, res) => {
 
 }
 
+const showDeleteViewUser = async (req, res) => {
+ let id= req.query['id'];
+ res.render("admin/deleteView",{title: 'Delete Warning',remove_url:`${API_BASE_URL}/gifts/delete`,retreat_url:"/admin/users", ID1:id,IsGift:false})
+
+}
+const showDeleteViewEvent = async (req, res) => {
+ let id= req.query['id'];
+ res.render("admin/deleteView",{title: 'Delete Warning',remove_url:`${API_BASE_URL}/gifts/delete`,retreat_url:"/admin/event", ID1:id,IsGift:false})
+
+}
+const showDeleteViewGift = async (req, res) => {
+ let id1= req.query['id'];
+ let id2= req.query['id2'];
+ res.render("admin/deleteView",{title: 'Delete Warning',remove_url:`${API_BASE_URL}/gifts/delete`,retreat_url:"/admin/gifts", ID1:id1,IsGift:true,ID2:id2})
+
+}
+
 module.exports = { showMain : showMainAdminPanel,
 showUsers : showUsers,
  showEvents:showEvents,
  showGifts:showGifts,
  showUsersDetailed,
  showEventsDetailed,
- showGiftsDetailed
+ showGiftsDetailed,
+ showDeleteViewUser,
+ showDeleteViewEvent,
+ showDeleteViewGift
 }

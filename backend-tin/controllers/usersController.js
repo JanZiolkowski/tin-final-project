@@ -53,4 +53,24 @@ const paginatedUsersDetailed = (req,res) => {
     },limit,offset)
 
 }
-module.exports = {paginatedUsers ,paginatedUsersDetailed}
+
+const respondUserById = (req,res) => {
+    let id = parseInt(req,query,page);
+    if(id>0){
+    usersRepository.getUserById()
+    }
+}
+
+const removeUserById = (req,res)=> {
+    let id = parseInt(req,query,page);
+    if(id>0){
+        usersRepository.removeUser((err,data) => {
+            if (err) {
+                return res.status(500).json({ error: err.message });
+            }
+            res.redirect('http://localhost:3003/admin/users')
+            },id);
+        }
+    }
+
+module.exports = {paginatedUsers ,paginatedUsersDetailed,respondUserById,removeUserById}

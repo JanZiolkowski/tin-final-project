@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+<!--    <link rel="stylesheet" href="/stylesheets/pagestyle.css" type="text/css">
+    <link rel="stylesheet" href="/stylesheets/main-table.css" type="text/css">
+    <link rel="stylesheet" href="/stylesheets/removal-style.css" type="text/css">-->
+
+</head>
+<body>
+<main>
+    <label>
+        Do you wish to remove selected record?
+    </label>
+    <div>
+        <form method="post" action="<% remove_url%>">
+            <input type="hidden" name="id" value="<%=ID1%>">
+            <%if (IsGift){%>
+                <input type="hidden" name="id2" value="<%= ID2 %>">
+            <%}%>
+            <button id="add_button" type="submit">Yes</button>
+        </form>
+        <form method="get" action="<%= retreat_url%>">
+            <button id="remove_button" type="submit">No, return to main table.</button>
+        </form>
+    </div>
+</main>
+<footer>
+    <p>&copy; Jan Ziółkowski All Rights Reserved</p>
+</footer>
+</body>

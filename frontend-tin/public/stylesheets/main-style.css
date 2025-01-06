@@ -1,7 +1,44 @@
 /**
 The main css file which consist basic outlook and design for the application,such as background color and colour of the scrollbar.
  */
+button{
+    border-radius: 30px;
+    padding: 10px 15px 10px 15px;
+    color: darkslategray;
+}
+td, th {
+    border: 2px solid #0f8f90 ;
+    padding: 5px;
+}
+th{
+    background-color: mediumspringgreen;
+    color: black;
+}
+th.obsolete{
+    border: none;
+    background-color: transparent;
+}
 
+
+tr:nth-child(even) {
+    background-color: #08d5ad;
+}
+
+button#add_button{
+    background-color: green;
+    border-color: green;
+
+}
+
+button#remove_button{
+    background-color: red;
+    border-color: red;
+}
+
+button#edit_button{
+    background-color: lightgreen;
+    border-color: lightgreen;
+}
 
 ::-webkit-scrollbar {
     width: 1em;
