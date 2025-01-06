@@ -48,7 +48,7 @@ const showUsers = async (req, res) => {
  try {
  const {data} = await fetchPaginatedData('users', page, limit);
  console.log(page,limit)
-  res.render("admin/mainViewTable",{title:'User Table - Admin Access',table:'Users',data:data})
+  res.render("admin/mainViewTable",{title:'User Table - Admin Access',table:'Users',data:data,detailed_url:"/admin/users/detailed"})
  } catch (error) {
   console.error('Failed to load users:', error.message);
   res.render("error.ejs",{message:"There was an error loading data or something else!"})
@@ -70,7 +70,7 @@ const showEvents = async (req, res) => {
  try {
   const {data} = await fetchPaginatedData('events', page, limit);
   console.log(page,limit)
-  res.render("admin/mainViewTable",{title:'Event Table - Admin Access',table:'Events',data:data})
+  res.render("admin/mainViewTable",{title:'Event Table - Admin Access',table:'Events',data:data,detailed_url:"/admin/events/detailed"})
  } catch (error) {
   console.error('Failed to load events:', error.message);
   res.render("error.ejs",{message:"There was an error loading data or something else!"})
@@ -92,7 +92,87 @@ const showGifts = async (req, res) => {
  try {
   const {data} = await fetchPaginatedData('gifts', page, limit);
   console.log(page,limit)
-  res.render("admin/mainViewTable",{title:'Gift Table - Admin Access',table:'Gifts',data:data})
+  res.render("admin/mainViewTable",{title:'Gift Table - Admin Access',table:'Gifts',data:data,detailed_url:"/admin/gifts/detailed"})
+ } catch (error) {
+  console.error('Failed to load gifts:', error.message);
+  res.render("error.ejs",{message:"There was an error loading data or something else!"})
+ }
+
+}
+
+const fetchPaginatedDataDetailed = async (resource, page = 1, limit = 10) => {
+ try {
+  const response = await axios.get(`${API_BASE_URL}/${resource}/detailed`, {
+   params: {
+    page: page,
+    limit: limit
+   }
+  });
+  return response.data; // Data returned from the backend
+ } catch (error) {
+  console.error('Error fetching data:', error.message);
+  throw error;
+ }
+};
+const showUsersDetailed = async (req, res) => {
+ let page = parseInt(req.query.page) || 1;
+ if (page < 0) {
+  page = 1
+ }
+ let limit = parseInt(req.query.limit) || 10;
+ if (limit > 20) {
+  limit = 20
+ } else if (limit < 0) {
+  limit = 10
+ }
+ try {
+  const {data} = await fetchPaginatedDataDetailed('users', page, limit);
+  console.log(page,limit)
+  res.render("admin/detailedViewTable",{title:'User Table - Admin Access',table:'Users',data:data,normal_url:"/admin/users"})
+ } catch (error) {
+  console.error('Failed to load users:', error.message);
+  res.render("error.ejs",{message:"There was an error loading data or something else!"})
+ }
+
+}
+
+const showEventsDetailed = async (req, res) => {
+ let page = parseInt(req.query.page) || 1;
+ if (page < 0) {
+  page = 1
+ }
+ let limit = parseInt(req.query.limit) || 10;
+ if (limit > 20) {
+  limit = 20
+ } else if (limit < 0) {
+  limit = 10
+ }
+ try {
+  const {data} = await fetchPaginatedDataDetailed('events', page, limit);
+  console.log(page,limit)
+  res.render("admin/detailedViewTable",{title:'Event Table - Admin Access',table:'Events',data:data,normal_url:"/admin/events"})
+ } catch (error) {
+  console.error('Failed to load events:', error.message);
+  res.render("error.ejs",{message:"There was an error loading data or something else!"})
+ }
+
+}
+
+const showGiftsDetailed = async (req, res) => {
+ let page = parseInt(req.query.page) || 1;
+ if (page < 0) {
+  page = 1
+ }
+ let limit = parseInt(req.query.limit) || 10;
+ if (limit > 20) {
+  limit = 20
+ } else if (limit < 0) {
+  limit = 10
+ }
+ try {
+  const {data} = await fetchPaginatedDataDetailed('gifts', page, limit);
+  console.log(page,limit)
+  res.render("admin/detailedViewTable",{title:'Gift Table - Admin Access',table:'Gifts',data:data,normal_url:"/admin/gifts"})
  } catch (error) {
   console.error('Failed to load gifts:', error.message);
   res.render("error.ejs",{message:"There was an error loading data or something else!"})
@@ -103,5 +183,8 @@ const showGifts = async (req, res) => {
 module.exports = { showMain : showMainAdminPanel,
 showUsers : showUsers,
  showEvents:showEvents,
- showGifts:showGifts
+ showGifts:showGifts,
+ showUsersDetailed,
+ showEventsDetailed,
+ showGiftsDetailed
 }
