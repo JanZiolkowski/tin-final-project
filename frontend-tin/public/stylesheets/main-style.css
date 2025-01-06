@@ -1,60 +1,108 @@
-/**
-The main css file which consist basic outlook and design for the application,such as background color and colour of the scrollbar.
- */
-button{
-    border-radius: 30px;
-    padding: 10px 15px 10px 15px;
-    color: darkslategray;
-}
-td, th {
-    border: 2px solid #0f8f90 ;
-    padding: 5px;
-}
-th{
-    background-color: mediumspringgreen;
-    color: black;
-}
-th.obsolete{
-    border: none;
-    background-color: transparent;
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
 }
 
+header {
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 1.5rem;
+}
+
+footer {
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+main {
+    padding: 2rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+
+td, th {
+    border: 2px solid #4CAF50;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+}
 
 tr:nth-child(even) {
-    background-color: #08d5ad;
+    background-color: #f2f2f2;
 }
 
-button#add_button{
-    background-color: green;
-    border-color: green;
-
+tr:hover {
+    background-color: #eafaf1;
 }
 
-button#remove_button{
-    background-color: red;
-    border-color: red;
+button {
+    border-radius: 5px;
+    padding: 8px 12px;
+    color: darkblue;
+    border-color: black;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
-button#edit_button{
-    background-color: lightgreen;
-    border-color: lightgreen;
+button#add_button {
+    background-color: darkgreen;
+}
+
+button#add_button:hover {
+    background-color: #45a049;
+}
+
+button#remove_button {
+    background-color: #f44336;
+}
+
+button#remove_button:hover {
+    background-color: #e53935;
+}
+
+button#edit_button {
+    background-color: #008CBA;
+}
+
+button#edit_button:hover {
+    background-color: #007bb5;
 }
 
 ::-webkit-scrollbar {
-    width: 1em;
+    width: 12px;
 }
 
 ::-webkit-scrollbar-track {
     background: #f1f1f1;
-    border-radius: 1em;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: lightsteelblue;
-    border-radius: 1em;
+    background: #4CAF50;
+    border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #B4B2D6;
-    border-radius: 1em;
+    background: #45a049;
 }
