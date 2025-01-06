@@ -5,13 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="077debd8-8c8b-40ac-9ff5-c82594ac20d5" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/backend-tin/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend-tin/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend-tin/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/backend-tin/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -58,7 +64,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1736140067808</updated>
-      <workItem from="1736140069115" duration="1069000" />
+      <workItem from="1736140069115" duration="2534000" />
     </task>
     <servers />
   </component>
