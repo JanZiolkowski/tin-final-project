@@ -1,9 +1,14 @@
 var express = require('express');
 var router = express.Router();
+
+const usersController = require('../controllers/usersController')
+const eventsController = require('../controllers/eventController')
+const giftsController = require('../controllers/giftController')
 //todo: by id
-router.get('/users');
-router.get('/events');
-router.get('/gifts')
+
+router.get('/users',usersController.paginatedUsers);
+router.get('/events',eventsController.paginatedEvents);
+router.get('/gifts',giftsController.paginatedGifts);
 
 
 module.exports = router;

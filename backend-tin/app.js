@@ -8,7 +8,7 @@ var logger = require('morgan');
  */
 const db = require('./database/database');
 
-
+var adminRouter = require('./routes/adminRouter');
 var apiRouter = require('./routes/apiRouter');
 
 var app = express();

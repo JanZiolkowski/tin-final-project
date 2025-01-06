@@ -1,6 +1,6 @@
 
 const createUsersTable = `CREATE TABLE IF NOT EXISTS User (
-  IdParticipant INTEGER PRIMARY KEY AUTOINCREMENT,
+  IdUser INTEGER PRIMARY KEY AUTOINCREMENT,
   Login TEXT UNIQUE NOT NULL,
   Password TEXT NOT NULL,
   Name TEXT,
@@ -16,7 +16,7 @@ const createEventTable = `CREATE TABLE IF NOT EXISTS Event (
   TimeOfEvent DATETIME,
   BudgetForGifts REAL,
   IdMainOrganiser INTEGER,
-  FOREIGN KEY (IdMainOrganiser) REFERENCES User(IdParticipant)
+  FOREIGN KEY (IdMainOrganiser) REFERENCES User(IdUser)
     );
 `;
 const createGiftTable = `CREATE TABLE IF NOT EXISTS Gift (
@@ -27,8 +27,8 @@ const createGiftTable = `CREATE TABLE IF NOT EXISTS Gift (
     Comment TEXT DEFAULT '',
     PRIMARY KEY (IdEvent, IdReceiver),
     FOREIGN KEY (IdEvent) REFERENCES Event(IdEvent),
-    FOREIGN KEY (IdReceiver) REFERENCES User(IdParticipant),
-    FOREIGN KEY (IdGiver) REFERENCES User(IdParticipant)
+    FOREIGN KEY (IdReceiver) REFERENCES User(IdUser),
+    FOREIGN KEY (IdGiver) REFERENCES User(IdUser)
     );
 `;
 

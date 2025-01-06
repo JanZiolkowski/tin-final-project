@@ -1,8 +1,8 @@
 const db = require('../database/database')
 
-const getAll = (callback) => {
-    const sqlString = `SELECT * FROM Gift;`
-    db.all(sqlString,[],callback);
+const getPaginatedResult = (callback,limit,offset) => {
+    const sqlString = `SELECT * FROM Gift ORDER BY IdEvent ASC LIMIT ? OFFSET ?`
+    db.all(sqlString,[limit,offset],callback);
 }
 
-module.exports = {getAll}
+module.exports = {getPaginatedResult}
