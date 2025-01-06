@@ -29,5 +29,29 @@ const paginatedEvents = (req,res) => {
     },limit,offset)
 
 }
+const paginatedEventsDetailed = (req,res) => {
+    let page = parseInt(req.query.page) || 1;
+    if(page<0){page=1}
+    let limit = parseInt(req.query.limit) || 10;
+    if (limit > 20){
+        limit = 20
+    }else if(limit<0){
+        limit=10
+    }
 
-module.exports = {paginatedEvents : paginatedEvents}
+    const offset = (page - 1) * limit;
+
+    eventRepository.getPaginatedResultDetailed((err,data) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+        res.json({
+            data: data,
+            currentPage: page,
+            limit: limit
+        });
+    },limit,offset)
+
+}
+
+module.exports = {paginatedEvents ,paginatedEventsDetailed}
