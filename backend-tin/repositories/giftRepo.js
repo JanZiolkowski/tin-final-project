@@ -7,6 +7,9 @@ const getPaginatedResult = (callback,limit,offset) => {
 
 const getPaginatedResultDetailed = (callback,limit,offset) => {
     const sqlString = `SELECT
+                            g.IdEvent AS "Id Event",
+                            g.IdReceiver AS "Id Receiver",
+                            g.IdGiver AS "Id Giver",
                            e.NameOfEvent AS "Name of Event",
                            u.Login AS "Login of Receiver",
                            u1.Login AS "Login of Giver",
