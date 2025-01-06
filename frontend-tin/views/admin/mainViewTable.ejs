@@ -35,7 +35,7 @@
                 <%}%>
                 <!-- Two empty headers for button rows-->
                 <th class="obsolete" colspan="2">
-                    <form action="/addPatient" method="get">
+                    <form action="<%=add_url%>" method="get">
                         <button type="submit" id="add_button">Add Patient</button>
                     </form>
                 </th>
@@ -48,15 +48,21 @@
                         <td> <%= record[field] %> </td>
                     <%}%>
                     <td>
-                        <form action="/editPatient" method="get">
-                            <input type="hidden" name="id" value="<%= record['id']%>">
+                        <form action="<%=edit_url%>" method="get">
+                            <input type="hidden" name="id" value="<%= record[ID]%>">
+                            <% if (IsGift){%>
+                                <input type="hidden" name="id2" value="<%= record["IdReceiver"]%>">
+                            <%}%>
                             <button type="submit" id="edit_button">Edit</button>
                         </form>
                     </td>
                     <td>
-                        <form action="/removePatient" method="get">
-                            <input type="hidden" name="id" value="<%= record['id']%>">
-                            <button type="submit" id="remove_button">Delete</button>
+                        <form action=<%=remove_url%> method="get">
+                            <input type="hidden" name="id" value="<%= record[ID]%>">
+                            <%if (IsGift){%>
+                            <input type="hidden" name="id2" value="<%= record["IdReceiver"]%>">
+                                <%}%>
+                                <button type="submit" id="remove_button">Delete</button>
                         </form>
                     </td>
                 </tr>
