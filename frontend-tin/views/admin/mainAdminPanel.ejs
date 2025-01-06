@@ -1,21 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/main-style.css" type="text/css">
 </head>
 <body>
+<header><%= header %></header>
 <main>
     <table>
         <thead>
             <tr>
                 <th>
-<!--                    todo:put main headers-->
+                    Table Name:
+                </th>
+                <th>
+                    Access Button:
                 </th>
             </tr>
         </thead>
         <tbody>
         <tr>
             <td>
-
+               Users
+            </td>
+            <td>
+                <form action="<%=users_url%>" method="get">
+                    <button type="submit" id="edit_button">Edit</button>
+                </form>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Event
+            </td>
+            <td>
+                <form action="<%=event_url%>" method="get">
+                    <button type="submit" id="edit_button">Edit</button>
+                </form>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Gift
+            </td>
+            <td>
+                <form action="<%=gift_url%>" method="get">
+                    <button type="submit" id="edit_button">Edit</button>
+                </form>
             </td>
         </tr>
         </tbody>

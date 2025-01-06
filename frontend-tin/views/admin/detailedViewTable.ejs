@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/main-style.css" type="text/css">
+</head>
+<body>
+<main>
+    <nav>
+        <form method="get" action="">
+            <label>Page:
+                <input type="text" name="page" value="1">
+            </label>
+            <label>
+                Limit:
+                <input type="text" name="limit" value="5">
+            </label>
+            <button type = "submit" >Refresh</button>
+
+        </form>
+        <div class="return_button">
+            <a href="/admin">Return</a>
+        </div>
+    </nav>
+    <header><%= table %> Table:</header>
+    <main>
+
+        <table>
+            <thead>
+            <tr>
+                <% for (var header in data[0]){ %>
+                    <th> <%= header %> </th>
+                <%}%>
+                <!-- Two empty headers for button rows-->
+                <th class="obsolete" colspan="2">
+                    <form action="/addPatient" method="get">
+                        <button type="submit" id="add_button">Add Patient</button>
+                    </form>
+                </th>
+            </tr>
+            </thead>
+            <tbody>
+            <% for (var record of data){ %>
+                <tr>
+                    <% for(let field in record){%>
+                        <td> <%= record[field] %> </td>
+                    <%}%>
+                    <td>
+                        <form action="/editPatient" method="get">
+                            <input type="hidden" name="id" value="<%= record['id']%>">
+                            <button type="submit" id="edit_button">Edit</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form action="/removePatient" method="get">
+                            <input type="hidden" name="id" value="<%= record['id']%>">
+                            <button type="submit" id="remove_button">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            <%}%>
+
+            </tbody>
+        </table>
+
+            <button>Normal View</button>
+
+
+</main>
+<footer><p>&copy; Jan Ziółkowski All Rights Reserved</p></footer>
+</body>
+</html>

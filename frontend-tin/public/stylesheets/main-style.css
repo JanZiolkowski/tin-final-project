@@ -1,0 +1,23 @@
+/**
+The main css file which consist basic outlook and design for the application,such as background color and colour of the scrollbar.
+ */
+
+
+::-webkit-scrollbar {
+    width: 1em;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 1em;
+}
+
+::-webkit-scrollbar-thumb {
+    background: lightsteelblue;
+    border-radius: 1em;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #B4B2D6;
+    border-radius: 1em;
+}
