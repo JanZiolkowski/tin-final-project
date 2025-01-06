@@ -22,5 +22,25 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
 backend-tin/node_modules/
 frontend-tin/node_modules/
+
+
+# Default ignored files for backend
+backend-tin/shelf/
+backend-tin/workspace.xml
+# Editor-based HTTP Client requests
+backend-tin/httpRequests/
+# Datasource local storage ignored files
+backend-tin/dataSources/
+backend-tin/dataSources.local.xml
+
+# Default ignored files for frontend
+frontend-tin/shelf/
+frontend-tin/workspace.xml
+# Editor-based HTTP Client requests
+frontend-tin/httpRequests/
+# Datasource local storage ignored files
+frontend-tin/dataSources/
+frontend-tin/dataSources.local.xml
