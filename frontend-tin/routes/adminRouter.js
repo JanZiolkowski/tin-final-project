@@ -5,4 +5,4 @@ const adminController = require('../controllers/adminController')
 
 router.get('/',adminController.showMain)
 
-module.exports = router;
+module.exports = router;a
