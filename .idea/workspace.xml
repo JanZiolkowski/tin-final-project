@@ -6,10 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="077debd8-8c8b-40ac-9ff5-c82594ac20d5" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend-tin/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend-tin/app.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend-tin/controllers/adminController.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend-tin/controllers/adminController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend-tin/database/database.js" beforeDir="false" afterPath="$PROJECT_DIR$/backend-tin/database/database.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend-tin/routes/adminRouter.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend-tin/routes/adminRouter.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend-tin/views/mainAdminPanel.ejs" beforeDir="false" afterPath="$PROJECT_DIR$/frontend-tin/views/admin/mainAdminPanel.ejs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,13 +27,15 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 3
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
   <component name="ProjectId" id="2rF1Zu3X1dKNFhA53cut2YmDYv0" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
+    <option name="showMembers" value="true" />
+    <option name="showVisibilityIcons" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
@@ -43,18 +43,20 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/janaz/OneDrive/Pulpit/PJATK/PJATK_Winter_Semester_2024.2025/TIN/repos/tin-final-project/frontend-tin/views/admin/user",
+    "last_opened_file_path": "C:/Users/janaz/OneDrive/Pulpit/PJATK/PJATK_Winter_Semester_2024.2025/TIN/repos/tin-final-project",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "npm.start.executor": "Run",
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2023.3.2\\plugins\\javascript-impl\\jsLanguageServicesImpl\\external",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\janaz\OneDrive\Pulpit\PJATK\PJATK_Winter_Semester_2024.2025\TIN\repos\tin-final-project\frontend-tin\views" />
       <recent name="C:\Users\janaz\OneDrive\Pulpit\PJATK\PJATK_Winter_Semester_2024.2025\TIN\repos\tin-final-project\frontend-tin\views\admin\user" />
       <recent name="C:\Users\janaz\OneDrive\Pulpit\PJATK\PJATK_Winter_Semester_2024.2025\TIN\repos\tin-final-project\frontend-tin\views\admin\gift" />
     </key>
@@ -95,7 +97,10 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1736140067808</updated>
-      <workItem from="1736140069115" duration="3320000" />
+      <workItem from="1736140069115" duration="4013000" />
+      <workItem from="1736169537330" duration="149000" />
+      <workItem from="1736169689750" duration="18000" />
+      <workItem from="1736169715557" duration="80000" />
     </task>
     <servers />
   </component>

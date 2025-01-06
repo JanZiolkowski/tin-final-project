@@ -2,9 +2,15 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+/**
+ * Database initialization/creation/retrieval
+ * @type {Database | {}}
+ */
+const db = require('./database/database');
 
-var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
+
+var indexRouter = require('./api/database');
+var usersRouter = require('./api/');
 
 var app = express();
 

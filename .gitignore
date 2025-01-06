@@ -20,3 +20,4 @@ frontend-tin/.idea/httpRequests/
 # Datasource local storage ignored files
 frontend-tin/.idea/dataSources/
 frontend-tin/.idea/dataSources.local.xml
+backend-tin/tin_christmasDatabase.db
