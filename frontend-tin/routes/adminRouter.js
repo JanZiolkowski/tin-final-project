@@ -3,6 +3,6 @@ var router = express.Router();
 
 const adminController = require('../controllers/adminController')
 
-router.get('/',adminController)
+router.get('/',adminController.showMain)
 
 module.exports = router;
