@@ -10,5 +10,5 @@ This application is divided into two separate programmes: backend and frontend. 
 - ejs (for rendering views)
 - axios (for API calling)
 ## To run App:
-In order to run the App, you need to install node_modules packages in both backend and frontend. Thus you need to run command in respective folders first npm install, and then npm run.
+In order to run the App, you need to install node_modules packages in both backend and frontend. Thus you need to run command in respective folders first npm install, and then npm start.
 Remember that frontend might throw errors, if the backend is not running!
